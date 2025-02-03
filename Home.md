@@ -25,17 +25,8 @@ Adds two integers.
 
 ---
 
-#### MyPackage.do_multiplication(x: int, y: int) → int
-
-Multiplies two integers.
-
-* **Parameters:**
-  * **x** (*int*) – The first integer.
-  * **y** (*int*) – The second integer.
-* **Returns:**
-  The product of x and y.
-* **Return type:**
-  int
+TEST
+.. automethod:: my_package.MyPackage.do_multiplication
 
 ---
 
