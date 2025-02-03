@@ -20,13 +20,41 @@ appointment search, and appointment booking.
 
 ---
 
-**create_patient**
-.. automethod:: create_patient
+## create_patient
+
+#### create_patient(first_name: str, last_name: str, birth_date: date, gender: str, ssn: str, email: str | None = None, phone_number: str | None = None, address: Address | None = None) → EpicPatient
+
+Creates a new patient in the Epic system.
+
+* **Parameters:**
+  * **first_name** (*str*) – The patient’s first name.
+  * **last_name** (*str*) – The patient’s last name.
+  * **birth_date** (*date*) – The patient’s date of birth.
+  * **gender** (*str*) – The patient’s gender.
+  * **ssn** (*str*) – The patient’s social security number.
+  * **email** (*str* *,* *optional*) – The patient’s email address.
+  * **phone_number** (*str* *,* *optional*) – The patient’s phone number.
+  * **address** (*Address* *,* *optional*) – The patient’s address.
+* **Returns:**
+  The newly created patient.
+* **Return type:**
+  EpicPatient
 
 ---
 
-**find_practitioners**
-.. automethod:: find_practitioners
+## find_practitioners
+
+#### find_practitioners(name: str | None = None, identifier: str | None = None) → List[EpicPractitioner]
+
+Search for practitioners based on name or identifier.
+
+* **Parameters:**
+  * **name** (*str* *,* *optional*) – Name (partial or full) of the practitioner.
+  * **identifier** (*str* *,* *optional*) – Practitioner identifier (e.g., NPI).
+* **Returns:**
+  A list of matching practitioners.
+* **Return type:**
+  list of EpicPractitioner
 
 ---
 
