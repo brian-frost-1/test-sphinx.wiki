@@ -3,19 +3,11 @@ sphinx-quickstart on Mon Feb  3 11:56:44 2025.
 You can adapt this file completely to your liking, but it should at least
 contain the root `toctree` directive. -->
 
-# epic-python documentation
+# Welcome to epic-python’s Documentation!
 
-Add your content using `reStructuredText` syntax. See the
-[reStructuredText](https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html)
-documentation for details.
+# API Reference
 
-<a id="module-EpicFramework"></a>
-
-### *exception* EpicFramework.APIError(message)
-
-Bases: `Exception`
-
-### *class* EpicFramework.EpicFramework(private_key, client_id, api_url, token_url)
+### *class* epic_python.EpicFramework(private_key, client_id, api_url, token_url)
 
 Bases: `object`
 
@@ -55,3 +47,7 @@ Handle 4xx and 5xx errors from Epic API requests.
 
 TODO split between 4xx and 5xx
 TODO loop over issues and construct larger error message
+
+# Changelog
+
+See what’s new in each release.
