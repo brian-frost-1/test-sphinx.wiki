@@ -1,43 +1,57 @@
-<!-- my-test documentation master file, created by
-sphinx-quickstart on Thu Jan 30 17:05:29 2025.
+<!-- epic-python documentation master file, created by
+sphinx-quickstart on Mon Feb  3 11:56:44 2025.
 You can adapt this file completely to your liking, but it should at least
 contain the root `toctree` directive. -->
 
-# my-test documentation
+# epic-python documentation
 
 Add your content using `reStructuredText` syntax. See the
 [reStructuredText](https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html)
 documentation for details.
 
-# Module Reference
+<a id="module-EpicFramework"></a>
 
-### *class* my_package.my_package.MyPackage
+### *exception* EpicFramework.APIError(message)
+
+Bases: `Exception`
+
+### *class* EpicFramework.EpicFramework(private_key, client_id, api_url, token_url)
 
 Bases: `object`
 
-A sample package demonstrating Sphinx documentation.
+#### book_appointment(patient_id: str, appointment_id: str, note: str | None = None)
 
-#### testing
+Books an appointment in the target system.
 
-A sample attribute initialized to “yeah”.
+Uses patient.id and appointment.id from the create_patient and find_appointments steps.
 
-* **Type:**
-  str
+#### create_patient(first_name: str, last_name: str, birth_date: date, gender: str, ssn: str, email: str | None = None, phone_number: str | None = None, address: Address | None = None) → EpicPatient
 
-#### another_func()
+Creates a Patient in the target system with the given parameters.
 
-A third placeholder function.
+Returns an EpicPatient object referencing the created patient.
 
-This function currently does nothing.
+#### find_appointments(start: datetime | None = None, end: datetime | None = None, patient_epic_data: dict | None = None) → list[EpicAppointment]
 
-#### my_func()
+Find available appointments in the given datetime range.
 
-A placeholder function for future functionality.
+If no datetime range is specified, finds the first available appointments. If only start is specified,
+finds the first available appointments from then. If only end is specified, finds the first available
+appointments up until then.
 
-This function currently does nothing.
+Returns up to the first 10 available appointments as EpicAppointment objects.
 
-#### new_func()
+TODO add number_appointments param. Use “next” pointer to get more appointments
 
-Another placeholder function for new features.
+#### find_practitioners(name=None, identifier=None) → list[EpicPractitioner]
 
-This function currently does nothing.
+Find a practitioner or set of practitioners by name and identifier (such as NPI).
+
+Name can match a portion of (or entirety of) either Family or Given (or both).
+
+#### handle_error(error_response: Response)
+
+Handle 4xx and 5xx errors from Epic API requests.
+
+TODO split between 4xx and 5xx
+TODO loop over issues and construct larger error message
