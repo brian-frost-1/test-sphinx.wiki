@@ -29,3 +29,17 @@ Second parameter provided during initialization.
 
 * **Type:**
   Any
+
+---
+
+#### MyPackage.do_addition(x: int, y: int) → int
+
+Adds two integers.
+
+* **Parameters:**
+  * **x** (*int*) – The first integer.
+  * **y** (*int*) – The second integer.
+* **Returns:**
+  The sum of x and y.
+* **Return type:**
+  int
