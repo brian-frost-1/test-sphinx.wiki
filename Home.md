@@ -1,52 +1,97 @@
-<!-- my-test documentation master file, created by
-sphinx-quickstart on Thu Jan 30 17:05:29 2025.
+<!-- epic-python documentation master file, created by
+sphinx-quickstart on Wed Jan 29 16:16:57 2025.
 You can adapt this file completely to your liking, but it should at least
 contain the root `toctree` directive. -->
 
-# Module Reference
+# epic-python Module Reference
 
-### *class* my_package.MyPackage(a, b)
+### *class* epic_python.EpicFramework(private_key, client_id, api_url, token_url)
 
-A sample package demonstrating Sphinx documentation.
+EpicFramework class for interacting with the Epic FHIR API.
+
+Provides methods for authentication, patient creation, practitioner search,
+appointment search, and appointment booking.
+
+* **Parameters:**
+  * **private_key** (*str*) – Private key for signing JWT authentication requests.
+  * **client_id** (*str*) – Client ID for API authentication.
+  * **api_url** (*str*) – Base URL for the Epic API.
+  * **token_url** (*str*) – URL to obtain an authentication token.
 
 ---
 
-#### do_addition(x: int, y: int) → int
+#### create_patient(first_name: str, last_name: str, birth_date: date, gender: str, ssn: str, email: str | None = None, phone_number: str | None = None, address: Address | None = None) → EpicPatient
 
-Adds two integers.
+Creates a new patient in the Epic system.
 
 * **Parameters:**
-  * **x** (*int*) – The first integer.
-  * **y** (*int*) – The second integer.
+  * **first_name** (*str*) – The patient’s first name.
+  * **last_name** (*str*) – The patient’s last name.
+  * **birth_date** (*date*) – The patient’s date of birth.
+  * **gender** (*str*) – The patient’s gender.
+  * **ssn** (*str*) – The patient’s social security number.
+  * **email** (*str* *,* *optional*) – The patient’s email address.
+  * **phone_number** (*str* *,* *optional*) – The patient’s phone number.
+  * **address** (*Address* *,* *optional*) – The patient’s address.
 * **Returns:**
-  The sum of x and y.
+  The newly created patient.
 * **Return type:**
-  int
+  EpicPatient
 
 ---
 
-#### do_multiplication(x: int, y: int) → int
+#### find_practitioners(name: str | None = None, identifier: str | None = None) → List[EpicPractitioner]
 
-Multiplies two integers.
+Search for practitioners based on name or identifier.
 
 * **Parameters:**
-  * **x** (*int*) – The first integer.
-  * **y** (*int*) – The second integer.
+  * **name** (*str* *,* *optional*) – Name (partial or full) of the practitioner.
+  * **identifier** (*str* *,* *optional*) – Practitioner identifier (e.g., NPI).
 * **Returns:**
-  The product of x and y.
+  A list of matching practitioners.
 * **Return type:**
-  int
+  list of EpicPractitioner
 
 ---
 
-#### do_division(x: int, y: int) → float
+#### find_appointments(start: datetime | None = None, end: datetime | None = None, patient_epic_data: Dict | None = None) → List[EpicAppointment]
 
-Divides one integer by another.
+Find available appointments in the given datetime range.
+
+- If no datetime range is specified, finds the **first available appointments**.
+- If only start is specified, finds the **first available appointments from that time**.
+- If only end is specified, finds the **first available appointments up until that time**.
+
+This function returns **up to the first 10 available appointments** as EpicAppointment objects.
+
+TODO Add number_appointments param to allow fetching more than 10 results using “next” pointer
 
 * **Parameters:**
-  * **x** (*int*) – The numerator.
-  * **y** (*int*) – The denominator.
+  * **start** (*datetime* *,* *optional*) – The start of the search range.
+  * **end** (*datetime* *,* *optional*) – The end of the search range.
+  * **patient_epic_data** (*dict* *,* *optional*) – The patient’s Epic data for filtering results.
 * **Returns:**
-  The quotient of x divided by y.
+  A list of EpicAppointment objects representing the available appointments.
 * **Return type:**
-  float
+  List[EpicAppointment]
+* **Raises:**
+  **APIError** – If the request to the Epic API fails.
+
+---
+
+#### book_appointment(patient_id: str, appointment_id: str, note: str | None = None) → Dict[str, str]
+
+Book an appointment in the target system.
+
+Uses patient_id and appointment_id from the create_patient and find_appointments steps.
+
+* **Parameters:**
+  * **patient_id** (*str*) – The ID of the patient booking the appointment.
+  * **appointment_id** (*str*) – The ID of the appointment to be booked.
+  * **note** (*str* *,* *optional*) – An optional note to be included with the booking.
+* **Returns:**
+  A dictionary containing the success status and a message.
+* **Return type:**
+  Dict[str, str]
+* **Raises:**
+  **APIError** – If the request to the Epic API fails.
