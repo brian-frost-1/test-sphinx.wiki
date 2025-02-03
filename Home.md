@@ -15,8 +15,29 @@ documentation for details.
 
 Bases: `object`
 
+A sample package demonstrating Sphinx documentation.
+
+#### testing
+
+A sample attribute initialized to “yeah”.
+
+* **Type:**
+  str
+
 #### another_func()
+
+A third placeholder function.
+
+This function currently does nothing.
 
 #### my_func()
 
+A placeholder function for future functionality.
+
+This function currently does nothing.
+
 #### new_func()
+
+Another placeholder function for new features.
+
+This function currently does nothing.
