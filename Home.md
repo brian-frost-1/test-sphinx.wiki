@@ -9,6 +9,8 @@ contain the root `toctree` directive. -->
 
 A sample package demonstrating Sphinx documentation.
 
+---
+
 #### do_addition(x: int, y: int) → int
 
 Adds two integers.
@@ -21,6 +23,8 @@ Adds two integers.
 * **Return type:**
   int
 
+---
+
 #### do_multiplication(x: int, y: int) → int
 
 Multiplies two integers.
@@ -32,6 +36,8 @@ Multiplies two integers.
   The product of x and y.
 * **Return type:**
   int
+
+---
 
 #### do_division(x: int, y: int) → float
 
