@@ -9,9 +9,7 @@ contain the root `toctree` directive. -->
 
 A sample package demonstrating Sphinx documentation.
 
----
-
-#### MyPackage.do_addition(x: int, y: int) → int
+#### do_addition(x: int, y: int) → int
 
 Adds two integers.
 
@@ -23,14 +21,19 @@ Adds two integers.
 * **Return type:**
   int
 
----
+#### do_multiplication(x: int, y: int) → int
 
-TEST
-.. automethod:: my_package.MyPackage.do_multiplication
+Multiplies two integers.
 
----
+* **Parameters:**
+  * **x** (*int*) – The first integer.
+  * **y** (*int*) – The second integer.
+* **Returns:**
+  The product of x and y.
+* **Return type:**
+  int
 
-#### MyPackage.do_division(x: int, y: int) → float
+#### do_division(x: int, y: int) → float
 
 Divides one integer by another.
 
