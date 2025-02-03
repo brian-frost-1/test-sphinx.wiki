@@ -9,27 +9,6 @@ contain the root `toctree` directive. -->
 
 A sample package demonstrating Sphinx documentation.
 
-#### testing
-
-A sample attribute initialized to “yeah”.
-
-* **Type:**
-  str
-
-#### a
-
-First parameter provided during initialization.
-
-* **Type:**
-  Any
-
-#### b
-
-Second parameter provided during initialization.
-
-* **Type:**
-  Any
-
 ---
 
 #### MyPackage.do_addition(x: int, y: int) → int
@@ -43,3 +22,31 @@ Adds two integers.
   The sum of x and y.
 * **Return type:**
   int
+
+---
+
+#### MyPackage.do_multiplication(x: int, y: int) → int
+
+Multiplies two integers.
+
+* **Parameters:**
+  * **x** (*int*) – The first integer.
+  * **y** (*int*) – The second integer.
+* **Returns:**
+  The product of x and y.
+* **Return type:**
+  int
+
+---
+
+#### MyPackage.do_division(x: int, y: int) → float
+
+Divides one integer by another.
+
+* **Parameters:**
+  * **x** (*int*) – The numerator.
+  * **y** (*int*) – The denominator.
+* **Returns:**
+  The quotient of x divided by y.
+* **Return type:**
+  float
