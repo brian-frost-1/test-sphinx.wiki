@@ -1,13 +1,30 @@
-<!-- epic-python documentation master file, created by
- sphinx-quickstart on Mon Feb  3 11:56:44 2025.
- You can adapt this file completely to your liking, but it should at least
- contain the root `toctree` directive. -->
+<!-- my-test documentation master file, created by
+sphinx-quickstart on Thu Jan 30 17:05:29 2025.
+You can adapt this file completely to your liking, but it should at least
+contain the root `toctree` directive. -->
 
-# Welcome to epic-python’s Documentation!
+# Module Reference
 
-# API Reference
+EpicFramework Module
 
-### *class* epic_python.EpicFramework(private_key, client_id, api_url, token_url)
+This module provides an interface for interacting with the Epic FHIR API.
+It allows users to manage patients, practitioners, and appointments within
+an Epic system.
+
+Classes:
+: APIError: Custom exception for API errors.
+  EpicFramework: Main class for handling Epic API requests.
+
+### *exception* my_package.my_package.APIError(message)
+
+Bases: `Exception`
+
+Custom exception class for handling API errors.
+
+* **Parameters:**
+  **message** (*str*) – Description of the error.
+
+### *class* my_package.my_package.EpicFramework(private_key, client_id, api_url, token_url)
 
 Bases: `object`
 
@@ -59,8 +76,4 @@ Handle 4xx and 5xx errors from Epic API requests.
 * **Parameters:**
   **error_response** (*requests.Response*) – The response object from a failed request.
 * **Raises:**
-  **APIError** – Raised when an API error occurs.
-
-# Changelog
-
-See what’s new in each release.
+  [**APIError**](#my_package.my_package.APIError) – Raised when an API error occurs.
