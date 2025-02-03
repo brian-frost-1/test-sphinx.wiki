@@ -15,6 +15,8 @@ documentation for details.
 
 Bases: `object`
 
+#### another_func()
+
 #### my_func()
 
 #### new_func()
