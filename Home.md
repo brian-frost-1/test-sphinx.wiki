@@ -44,6 +44,10 @@ Creates a new patient in the Epic system.
 
 ---
 
+<a id="find-practitioners"></a>
+
+## find_practitioners()
+
 #### find_practitioners(name: str | None = None, identifier: str | None = None) → List[EpicPractitioner]
 
 Search for practitioners based on name or identifier.
@@ -57,6 +61,10 @@ Search for practitioners based on name or identifier.
   list of EpicPractitioner
 
 ---
+
+<a id="find-appointments"></a>
+
+## find_appointments()
 
 #### find_appointments(start: datetime | None = None, end: datetime | None = None, patient_epic_data: Dict | None = None) → List[EpicAppointment]
 
@@ -82,6 +90,10 @@ TODO Add number_appointments param to allow fetching more than 10 results using 
   **APIError** – If the request to the Epic API fails.
 
 ---
+
+<a id="book-appointment"></a>
+
+## book_appointment()
 
 #### book_appointment(patient_id: str, appointment_id: str, note: str | None = None) → Dict[str, str]
 
