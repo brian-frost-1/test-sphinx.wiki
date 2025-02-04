@@ -5,6 +5,8 @@ contain the root `toctree` directive. -->
 
 # epic-python Module Reference
 
+# Epic Framework
+
 ### *class* epic_python.EpicFramework(private_key, client_id, api_url, token_url)
 
 EpicFramework class for interacting with the Epic FHIR API.
