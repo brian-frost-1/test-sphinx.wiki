@@ -1,11 +1,9 @@
-<!-- epic-python documentation master file, created by
-sphinx-quickstart on Wed Jan 29 16:16:57 2025.
+<!-- my-test documentation master file, created by
+sphinx-quickstart on Thu Jan 30 17:05:29 2025.
 You can adapt this file completely to your liking, but it should at least
 contain the root `toctree` directive. -->
 
 # epic-python Module Reference
-
-# Epic Framework
 
 ### *class* epic_python.EpicFramework(private_key, client_id, api_url, token_url)
 
@@ -97,3 +95,9 @@ Uses patient_id and appointment_id from the create_patient and find_appointments
   Dict[str, str]
 * **Raises:**
   **APIError** – If the request to the Epic API fails.
+
+<a id="create-patient"></a>
+
+## Create Patient
+
+This section explains how to create a patient.
