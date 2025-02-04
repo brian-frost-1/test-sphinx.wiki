@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Epic Framework](Home#epic-framework)
+  - [Create Patient](Home#create_patient)
+  - [Find Practitioners](Home#find_practitioners)
+  - [Find Appointments](Home#find_appointments)
+  - [Book Appointment](Home#book_appointment)
