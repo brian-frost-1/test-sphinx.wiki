@@ -20,7 +20,7 @@ appointment search, and appointment booking.
 
 ---
 
-#### create_patient(first_name: str, last_name: str, birth_date: date, gender: str, ssn: str, email: str | None = None, phone_number: str | None = None, address: Address | None = None) → EpicPatient
+#### create_patient()
 
 Creates a new patient in the Epic system.
 
@@ -40,7 +40,7 @@ Creates a new patient in the Epic system.
 
 ---
 
-#### find_practitioners(name: str | None = None, identifier: str | None = None) → List[EpicPractitioner]
+#### find_practitioners()
 
 Search for practitioners based on name or identifier.
 
