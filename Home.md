@@ -20,6 +20,10 @@ appointment search, and appointment booking.
 
 ---
 
+<a id="create-patient"></a>
+
+## create_patient()
+
 #### create_patient(first_name: str, last_name: str, birth_date: date, gender: str, ssn: str, email: str | None = None, phone_number: str | None = None, address: Address | None = None) → EpicPatient
 
 Creates a new patient in the Epic system.
